@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Talent Link — Demo</title>
+<style>
+:root{--navy:#17233e;--ink:#25324b;--muted:#748097;--teal:#169f91;--mint:#e2f5f1;--bg:#f4f7fa;--line:#e5eaf0;--white:#fff;--gold:#f0b64d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.side{background:#fff;border-right:1px solid var(--line);padding:25px 16px;position:sticky;top:0;height:100vh}
+.brand{font-size:21px;font-weight:850;letter-spacing:.4px;color:var(--navy);padding:5px 12px 3px}.tag{font-size:11px;color:var(--muted);padding:0 12px 25px}
+.nav{display:flex;align-items:center;gap:12px;padding:12px;border-radius:11px;margin:4px 0;color:#64718a;cursor:pointer;font-weight:600}.nav.active,.nav:hover{background:var(--mint);color:#087f73}.nav .ico{width:22px;text-align:center}
+.side-note{position:absolute;bottom:20px;left:16px;right:16px;background:#f5f8fa;border-radius:14px;padding:13px;font-size:11px;color:var(--muted)}
+main{padding:28px 34px 50px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.crumb{color:var(--muted);font-size:12px}.user{display:flex;align-items:center;gap:10px;font-weight:700}.avatar{width:34px;height:34px;border-radius:50%;background:#d9eee9;color:#087f73;display:grid;place-items:center;font-weight:800}
+h1{font-size:26px;line-height:1.2;margin:5px 0 8px;color:var(--navy)}h2{font-size:17px;margin:0 0 13px;color:var(--navy)}p{margin:0;color:var(--muted)}.welcome{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.eyebrow{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal);font-weight:800}
+.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,1fr);margin:18px 0}.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 14px #20305008}.stat-label{font-size:12px;color:var(--muted)}.stat{font-size:25px;font-weight:800;color:var(--navy);margin-top:5px}.stat-foot{font-size:11px;color:var(--teal);margin-top:3px}
+.two{grid-template-columns:1.35fr 1fr}.three{grid-template-columns:repeat(3,1fr)}
+.progress{height:8px;background:#edf1f5;border-radius:9px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--teal);border-radius:9px}
+.btn{border:0;border-radius:10px;background:var(--teal);color:white;padding:10px 14px;font-weight:700;cursor:pointer}.btn.secondary{background:#edf7f5;color:#087f73}.btn.ghost{background:#f1f4f7;color:#536079}.btn:focus,input:focus,select:focus{outline:2px solid #8bd7cc;outline-offset:2px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.chip{font-size:10px;font-weight:700;border-radius:30px;padding:5px 9px;background:#eef3f6;color:#607087}.chip.teal{background:var(--mint);color:#087f73}.chip.gold{background:#fff5df;color:#94630b}
+.op{border:1px solid var(--line);border-radius:13px;padding:14px;margin:10px 0;background:#fff}.op h3{font-size:14px;margin:0 0 4px;color:var(--navy)}.op small{color:var(--muted)}.op .row{align-items:start}.filters{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.filters input,.filters select,.field{border:1px solid var(--line);background:white;border-radius:9px;padding:10px 12px;color:var(--ink)}
+.filters input{min-width:230px;flex:1}.list{padding:0;margin:10px 0;list-style:none}.list li{padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}.list li:last-child{border:0}
+.label{font-size:11px;color:var(--muted);font-weight:700;display:block;margin:10px 0 5px}.field{width:100%}.barline{display:flex;justify-content:space-between;align-items:center;margin:13px 0}.check{display:flex;gap:9px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}.check input{accent-color:var(--teal);margin-top:3px}
+.hidden{display:none!important}
+.hero{background:linear-gradient(120deg,#17233e 0%,#203e58 60%,#087f73 100%);border-radius:22px;padding:48px;color:#fff;position:relative;overflow:hidden;margin-bottom:20px}
+.hero:after{content:"";position:absolute;width:310px;height:310px;border:1px solid #ffffff25;border-radius:50%;right:-65px;top:-95px;box-shadow:0 0 0 35px #ffffff0a,0 0 0 75px #ffffff08}
+.hero h1{font-size:clamp(34px,5vw,54px);max-width:760px;color:#fff;line-height:1.08;margin:12px 0 16px;letter-spacing:-1.5px}
+.hero p{color:#e0e9ef;font-size:16px;max-width:650px;line-height:1.7}
+.hero .eyebrow{color:#8de0d2}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;position:relative;z-index:1}
+.hero .btn{padding:13px 18px}.hero .btn.secondary{background:#ffffff;color:#087f73}
+.section-head{max-width:720px;margin:38px 0 18px}.section-head h1{font-size:30px}.section-head p{line-height:1.7}
+.feature{padding:22px}.feature .symbol{width:42px;height:42px;border-radius:12px;background:var(--mint);display:grid;place-items:center;color:#087f73;font-size:20px;margin-bottom:14px}
+.big-number{font-size:34px;font-weight:850;color:var(--navy);letter-spacing:-1px}
+.kicker{font-size:11px;text-transform:uppercase;letter-spacing:1.1px;font-weight:800;color:var(--teal)}
+.partner-band{background:#eef7f5;border:1px solid #d8eee9;border-radius:18px;padding:24px;margin-top:18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-grid .wide{grid-column:1/-1}
+.field:focus{outline:2px solid #8bd7cc}
+@media(max-width:900px){.hero{padding:30px 22px}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}}
+.notice{border-radius:12px;background:#fff8e8;padding:12px;color:#79560e;font-size:12px;margin:12px 0}.pill{font-size:10px;padding:4px 8px;border-radius:20px;background:#eef3f6;color:#59677d;font-weight:700}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{height:auto;position:relative;padding:12px}.tag,.side-note{display:none}.navs{display:flex;overflow:auto}.nav{white-space:nowrap}.side .brand{padding-bottom:8px}main{padding:20px 14px}.stats{grid-template-columns:repeat(2,1fr)}.two,.three{grid-template-columns:1fr}.welcome{align-items:start;flex-direction:column;gap:12px}}
+</style></head><body>
+<div class="app">
+<aside class="side"><div class="brand">TALENT LINK</div><div class="tag">Talent without borders.</div>
+<div class="navs">
+<div class="nav active" data-page="landing"><span class="ico">⌂</span>Home</div>
+<div class="nav" data-page="impact"><span class="ico">✦</span>Impact</div>
+<div class="nav" data-page="getstarted"><span class="ico">→</span>Get started</div>
+<div class="nav" data-page="partnerships"><span class="ico">◇</span>Partnerships</div>
+<div class="nav" data-page="dashboard"><span class="ico">▦</span>Demo workspace</div>
+<div class="nav" data-page="opportunities"><span class="ico">⌕</span>Opportunity hub</div>
+<div class="nav" data-page="profile"><span class="ico">◎</span>My talent profile</div>
+<div class="nav" data-page="readiness"><span class="ico">✓</span>Readiness centre</div>
+</div>
+<div class="side-note"><b>Built around your next step</b><br>Explore education and employment pathways, show your evidence and understand what to prepare.</div>
+</aside>
+<main>
+<div class="top"><div class="crumb">Talent Link / <span id="crumb">Home</span></div><div class="user"><span class="avatar">TL</span><span>Guest <span class="pill">Prototype</span></span></div></div>
+
+
+<section id="landing" class="page">
+<div class="hero">
+<div class="eyebrow">Talent Link · Talent without borders</div>
+<h1>Talent is everywhere.<br>Access should be too.</h1>
+<p>TalentLink helps refugees and underserved communities discover education pathways, build recognized skills evidence, explore meaningful work and prepare for the requirements of each opportunity.</p>
+<div class="hero-actions">
+<button class="btn secondary" onclick="go('getstarted')">Get started →</button>
+<button class="btn" style="background:#ffffff20;border:1px solid #ffffff55" onclick="go('partnerships')">Partner with us</button>
+</div>
+</div>
+<div class="grid three">
+<div class="card feature"><div class="symbol">◎</div><h2>Make talent visible</h2><p>Build a skills profile and showcase projects, certificates, experience and potential—not just a CV.</p></div>
+<div class="card feature"><div class="symbol">↗</div><h2>Find a pathway</h2><p>Explore university access, scholarships, credentials, internships, jobs and project opportunities.</p></div>
+<div class="card feature"><div class="symbol">◇</div><h2>Move forward with opportunity</h2><p>Build your talent profile, demonstrate your skills, discover education and employment opportunities, and prepare to meet institutional requirements.</p></div>
+</div>
+<div class="section-head"><div class="kicker">A guided journey</div><h1>From potential to opportunity.</h1><p>Talent Link helps people understand their next practical step, while helping institutions and employers engage with talent more effectively.</p></div>
+<div class="grid four" style="grid-template-columns:repeat(4,1fr)">
+<div class="card"><div class="big-number">01</div><h2>Discover</h2><p>Explore pathways that match your interests.</p></div>
+<div class="card"><div class="big-number">02</div><h2>Show evidence</h2><p>Build a portfolio of skills and achievements.</p></div>
+<div class="card"><div class="big-number">03</div><h2>Check readiness</h2><p>Understand eligibility, documentation and practical barriers.</p></div>
+<div class="card"><div class="big-number">04</div><h2>Prepare & apply</h2><p>Understand requirements, strengthen your application and take the next step.</p></div>
+</div>
+<div class="partner-band row"><div><div class="kicker">Build with us</div><h2 style="margin:5px 0">Better pathways need committed partners.</h2><p>We are seeking pilot, education, employer, technology and community partners.</p></div><button class="btn" onclick="go('partnerships')">Explore partnerships →</button></div>
+<div class="notice">Talent Link is at concept and prototype stage. Examples shown here are illustrative; no live vacancies, signed partnerships or verified impact outcomes are claimed.</div>
+</section>
+
+<section id="impact" class="page hidden">
+<div class="section-head"><div class="eyebrow">Our intended impact</div><h1>Opportunity should not depend on where you were born or displaced.</h1><p>Talent Link is designed to reduce the distance between a person's ability and the education or work opportunity where that ability can grow.</p></div>
+<div class="grid three">
+<div class="card feature"><div class="kicker">For individuals</div><h2>More agency</h2><p>Clearer pathways, stronger evidence of skills and more informed next steps.</p></div>
+<div class="card feature"><div class="kicker">For institutions</div><h2>Stronger talent pathways</h2><p>Structured pathways for learners and candidates from community-based talent ecosystems.</p></div>
+<div class="card feature"><div class="kicker">For employers</div><h2>Wider talent access</h2><p>Potential access to skills-based candidate profiles and recruitment support, with fair-work safeguards.</p></div>
+</div>
+<div class="section-head"><div class="kicker">How we will measure progress</div><h1>Impact measured in real outcomes.</h1><p>We will publish results only when they are measured, attributable and shared with appropriate consent.</p></div>
+<div class="grid two">
+<div class="card"><h2>Learning & skills</h2><ul class="list"><li><span>Profiles completed</span><span class="pill">Pilot KPI</span></li><li><span>Skills and evidence reviewed</span><span class="pill">Pilot KPI</span></li><li><span>Recognized credentials earned</span><span class="pill">Pilot KPI</span></li><li><span>University and scholarship applications</span><span class="pill">Pilot KPI</span></li></ul></div>
+<div class="card"><h2>Work & economic participation</h2><ul class="list"><li><span>Employer introductions and interviews</span><span class="pill">Pilot KPI</span></li><li><span>Fairly paid projects completed</span><span class="pill">Pilot KPI</span></li><li><span>Employment and placement outcomes</span><span class="pill">Pilot KPI</span></li><li><span>Qualified candidates referred to relevant opportunities</span><span class="pill">Pilot KPI</span></li></ul></div>
+</div>
+<div class="partner-band"><div class="kicker">Initial learning ecosystem focus</div><h2 style="margin:6px 0">Kakuma · Kalobeyei · Dadaab · Lodwar / Turkana</h2><p>We aim to work alongside existing community hubs and local organizations—not replace them. These are proposed pilot locations, not a claim of active operations.</p></div>
+<div class="notice">Current stage: concept and prototype. No participant counts, placements, revenue, signed partners or measured impact results are being represented as achieved.</div>
+</section>
+
+<section id="getstarted" class="page hidden">
+<div class="section-head"><div class="eyebrow">Take your next step</div><h1>Get started with Talent Link.</h1><p>Whether you are looking for your next opportunity or representing an organization that can help open pathways, choose the option that best describes you.</p></div>
+<div class="grid three">
+<div class="card feature"><div class="symbol">◎</div><h2>I'm looking for opportunities</h2><p>Create a talent profile, explore learning and work pathways, and prepare your evidence.</p><button class="btn" style="margin-top:18px" onclick="go('profile')">Explore talent profile →</button></div>
+<div class="card feature"><div class="symbol">▤</div><h2>I'm an employer or institution</h2><p>Explore skills-based talent access, recruitment discovery and managed digital project possibilities.</p><button class="btn" style="margin-top:18px" onclick="go('partnerships')">Discuss collaboration →</button></div>
+<div class="card feature"><div class="symbol">✦</div><h2>I'm a community or learning partner</h2><p>Help shape locally relevant education and employment pathways, identify talent needs and support a well-grounded pilot.</p><button class="btn" style="margin-top:18px" onclick="go('partnerships')">Become a partner →</button></div>
+</div>
+<div class="card" style="margin-top:18px"><div class="kicker">Try the prototype</div><h2 style="margin-top:6px">Explore the sample talent workspace</h2><p>Use the demo to browse illustrative opportunities, view a sample talent profile and test the readiness checklist.</p><div class="hero-actions"><button class="btn" onclick="go('dashboard')">Open demo workspace →</button><button class="btn secondary" onclick="go('opportunities')">Browse pathways</button></div></div>
+<div class="notice">This prototype does not create a real account or submit a job, university or scholarship application. Do not enter sensitive personal documents or banking information.</div>
+</section>
+
+<section id="partnerships" class="page hidden">
+<div class="section-head"><div class="eyebrow">Partnerships</div><h1>Build pathways with us.</h1><p>Talent Link is looking to collaborate with organizations that can help connect overlooked talent to credible learning, work and economic opportunities.</p></div>
+<div class="grid two">
+<div class="card"><div class="kicker">Community & hub partners</div><h2>Reach talent where they are.</h2><p>Co-design local outreach, talent discovery, digital access and pilot cohorts with trusted community organizations and learning hubs.</p></div>
+<div class="card"><div class="kicker">Universities & education partners</div><h2>Open education pathways.</h2><p>Explore admission guidance, foundation and bridging routes, scholarships, credential recognition and sponsored learning opportunities.</p></div>
+<div class="card"><div class="kicker">Employers & project buyers</div><h2>Discover skills beyond CVs.</h2><p>Validate role requirements, explore skills-based candidate discovery and test fairly compensated, clearly scoped digital projects.</p></div>
+<div class="card"><div class="kicker">NGOs, funders & sponsors</div><h2>Back measurable progress.</h2><p>Support access, connectivity, devices, training cohorts, recognized credentials and evidence-led pilot delivery.</p></div>
+</div>
+<div class="section-head"><div class="kicker">A practical partnership approach</div><h1>Start small. Validate together. Scale responsibly.</h1></div>
+<div class="grid three">
+<div class="card"><div class="big-number">01</div><h2>Understand the need</h2><p>Agree on the target group, geography, pathway and barriers to address.</p></div>
+<div class="card"><div class="big-number">02</div><h2>Design a pilot</h2><p>Define roles, safeguarding, data consent, responsibilities and measurable outcomes.</p></div>
+<div class="card"><div class="big-number">03</div><h2>Review evidence</h2><p>Assess results transparently before deciding whether and how to expand.</p></div>
+</div>
+<div class="card" style="margin-top:18px">
+<div class="kicker">Start a conversation</div><h2 style="margin-top:6px">Partnership interest</h2>
+<p>Share a few details so we can understand the type of collaboration you have in mind.</p>
+<form id="partnerForm" class="form-grid" style="margin-top:14px" onsubmit="submitPartner(event)">
+<div><label class="label" for="pname">Name</label><input class="field" id="pname" required placeholder="Your name"></div>
+<div><label class="label" for="porg">Organization</label><input class="field" id="porg" required placeholder="Organization name"></div>
+<div><label class="label" for="prole">I represent</label><select class="field" id="prole" required><option value="">Choose one</option><option>Community / learning hub</option><option>University / education provider</option><option>Employer / project buyer</option><option>NGO / funder / sponsor</option><option>Technology / delivery partner</option><option>Other</option></select></div>
+<div><label class="label" for="pemail">Email</label><input class="field" id="pemail" type="email" required placeholder="you@organization.org"></div>
+<div class="wide"><label class="label" for="pmessage">What would you like to explore?</label><textarea class="field" id="pmessage" rows="4" placeholder="Tell us about the challenge, location or partnership idea."></textarea></div>
+<div class="wide"><button class="btn" type="submit">Prepare partnership enquiry →</button><p id="partnerStatus" style="margin-top:10px;font-size:12px"></p></div>
+</form>
+</div>
+<div class="notice">Prototype form only: it prepares an email in your email application. It does not transmit or store submissions. No partnership is implied until formally agreed.</div>
+</section>
+
+<section id="dashboard" class="page hidden">
+<div class="welcome"><div><div class="eyebrow">Your pathway starts here</div><h1>Good morning, Alex 👋</h1><p>Build your profile, explore opportunities and take the next step.</p></div><button class="btn" onclick="go('opportunities')">Explore opportunities →</button></div>
+<div class="grid stats">
+<div class="card"><div class="stat-label">Profile completion</div><div class="stat">78%</div><div class="progress"><span style="width:78%"></span></div><div class="stat-foot">Add one project to improve your profile</div></div>
+<div class="card"><div class="stat-label">Matched opportunities</div><div class="stat">08</div><div class="stat-foot">Across education and work</div></div>
+<div class="card"><div class="stat-label">Evidence items</div><div class="stat">04</div><div class="stat-foot">2 certificates · 2 projects</div></div>
+<div class="card"><div class="stat-label">Readiness tasks</div><div class="stat">03 left</div><div class="stat-foot">Keep moving forward</div></div>
+</div>
+<div class="grid two">
+<div class="card"><div class="row"><h2>Recommended for you</h2><button class="btn ghost" onclick="go('opportunities')">View all</button></div>
+<div class="op"><div class="row"><div><h3>Digital Skills Scholarship</h3><small>Education • Regional • Application preparation</small></div><span class="chip teal">Good fit</span></div><div class="chips"><span class="chip">Scholarship</span><span class="chip">Digital skills</span></div></div>
+<div class="op"><div class="row"><div><h3>Junior Data Analyst — Remote</h3><small>Employment • Remote • Entry level</small></div><span class="chip gold">Prepare</span></div><div class="chips"><span class="chip">Employment</span><span class="chip">Data</span></div></div>
+<div class="op"><div class="row"><div><h3>University Foundation Programme</h3><small>Education • Foundation route • Eligibility varies</small></div><span class="chip teal">Explore</span></div></div>
+</div>
+<div class="card"><h2>Your next steps</h2><ul class="list"><li><span>Complete your education history</span><span class="pill">Profile</span></li><li><span>Upload one project sample</span><span class="pill">Evidence</span></li><li><span>Review remote-work payment requirements</span><span class="pill">Readiness</span></li></ul><button class="btn secondary" onclick="go('readiness')">Open readiness centre</button></div>
+</div>
+<div class="notice">Demo data only. Opportunities, eligibility and profile details are illustrative—not live listings or verified candidate records.</div>
+</section>
+
+<section id="opportunities" class="page hidden">
+<div class="welcome"><div><div class="eyebrow">Explore pathways</div><h1>Opportunity hub</h1><p>Discover education, credentials and employment opportunities in one place.</p></div></div>
+<div class="card">
+<div class="filters"><input id="search" placeholder="Search by title, skill or keyword…" oninput="renderOps()"><select id="type" onchange="renderOps()"><option value="All">All pathways</option><option>University</option><option>Scholarship</option><option>Credential</option><option>Employment</option></select><select id="level" onchange="renderOps()"><option value="All">All levels</option><option>Entry level</option><option>Foundation</option><option>Beginner</option></select></div>
+<div id="opList"></div>
+</div><div class="notice">Before applying, confirm current deadlines, eligibility, location restrictions and official requirements with the opportunity provider.</div>
+</section>
+
+<section id="profile" class="page hidden">
+<div class="welcome"><div><div class="eyebrow">Your evidence, your story</div><h1>My talent profile</h1><p>Show what you know, what you have built and what you want to pursue.</p></div><button class="btn secondary" onclick="alert('Demo: profile editing would be connected to a secure account in production.')">Edit profile</button></div>
+<div class="grid two">
+<div class="card"><div class="row"><h2>Profile overview</h2><span class="chip teal">78% complete</span></div><div class="label">Name</div><div>Alex M. <span class="pill">Sample user</span></div><div class="label">Location</div><div>Kakuma, Kenya</div><div class="label">Education</div><div>Secondary education · Continuing independent learning</div><div class="label">Career interests</div><div class="chips"><span class="chip">Data analysis</span><span class="chip">Software development</span><span class="chip">Digital support</span></div></div>
+<div class="card"><h2>Skills & evidence</h2><div class="barline"><span>Data analysis</span><b>Intermediate</b></div><div class="progress"><span style="width:68%"></span></div><div class="barline"><span>Python</span><b>Beginner</b></div><div class="progress"><span style="width:42%"></span></div><div class="barline"><span>Communication</span><b>Developing</b></div><div class="progress"><span style="width:55%"></span></div><ul class="list"><li><span>Excel sales analysis project</span><span class="chip teal">Evidence added</span></li><li><span>AZ-900 certificate</span><span class="chip teal">Certificate listed</span></li><li><span>Python mini project</span><span class="chip gold">Needs review</span></li></ul></div>
+</div>
+<div class="card" style="margin-top:16px"><h2>Education pathway preferences</h2><div class="chips"><span class="chip">Scholarships</span><span class="chip">Foundation programmes</span><span class="chip">Bachelor's degree</span><span class="chip">Online credentials</span></div><p>Profiles and evidence are shared only with explicit user consent in a production version.</p></div>
+</section>
+
+<section id="readiness" class="page hidden">
+<div class="welcome"><div><div class="eyebrow">Know what comes next</div><h1>Readiness centre</h1><p>Track the requirements that may apply to your chosen opportunity.</p></div></div>
+<div class="grid two">
+<div class="card"><h2>Employment readiness checklist</h2><p>Example checklist for a remote role. Requirements vary by employer and country.</p>
+<div id="checks">
+<label class="check"><input type="checkbox" checked> <span>Skills and experience documented</span></label>
+<label class="check"><input type="checkbox" checked> <span>Portfolio or work samples prepared</span></label>
+<label class="check"><input type="checkbox"> <span>CV tailored to the role</span></label>
+<label class="check"><input type="checkbox"> <span>Location and work-authorization requirements reviewed</span></label>
+<label class="check"><input type="checkbox"> <span>Payment and banking requirements confirmed</span></label>
+<label class="check"><input type="checkbox"> <span>Employer onboarding documents checked</span></label>
+</div><div class="barline"><b>Checklist progress</b><b id="checkPct">2 of 6</b></div><div class="progress"><span id="checkBar" style="width:33%"></span></div></div>
+<div class="card"><h2>Credential & university readiness</h2><ul class="list"><li><span>Academic records collected</span><span class="pill">Review</span></li><li><span>Qualification equivalency requirements checked</span><span class="pill">To do</span></li><li><span>Bridging / foundation route identified</span><span class="pill">Explore</span></li><li><span>Certificate issuer verification route identified</span><span class="pill">To do</span></li></ul><div class="notice">Talent Link guides users to official processes. It does not grant work authorization, issue credentials or replace formal credential evaluation.</div></div>
+</div>
+</section>
+<footer style="margin-top:28px;color:#98a2b3;font-size:11px">TALENT LINK • Prototype concept • Sample data • Not a live recruitment or admissions service</footer>
+</main></div>
+<script>
+const opportunities=[
+{title:"Digital Skills Scholarship",type:"Scholarship",level:"Beginner",org:"Regional learning partner • Illustrative",desc:"A sample scholarship pathway for digital skills training and portfolio development.",tags:["Scholarship","Digital skills","Remote learning"]},
+{title:"Bachelor of Information Technology — Foundation Route",type:"University",level:"Foundation",org:"University pathway • Illustrative",desc:"Explore foundation entry routes and confirm academic equivalency requirements with the institution.",tags:["University","Foundation","IT"]},
+{title:"Microsoft Azure Fundamentals Preparation",type:"Credential",level:"Beginner",org:"Certification pathway • Illustrative",desc:"A preparation pathway for a recognized entry-level cloud certification.",tags:["Credential","Cloud","Certification"]},
+{title:"Junior Data Analyst",type:"Employment",level:"Entry level",org:"Remote role example • Not a live vacancy",desc:"Sample role profile emphasizing spreadsheets, data cleaning, analysis and communication.",tags:["Employment","Data","Remote"]},
+{title:"Software Development Bootcamp",type:"Credential",level:"Beginner",org:"Training pathway • Illustrative",desc:"A sample structured learning route with practical projects and portfolio evidence.",tags:["Credential","Software","Projects"]},
+{title:"Undergraduate Scholarship Pathway",type:"Scholarship",level:"Foundation",org:"Scholarship route • Illustrative",desc:"A sample discovery card for undergraduate financial aid and admission preparation.",tags:["Scholarship","University","Undergraduate"]}
+];
+function renderOps(){let q=(document.getElementById('search')?.value||'').toLowerCase(),t=document.getElementById('type')?.value||'All',l=document.getElementById('level')?.value||'All';let arr=opportunities.filter(o=>(t==='All'||o.type===t)&&(l==='All'||o.level===l)&&(o.title+' '+o.desc+' '+o.tags.join(' ')).toLowerCase().includes(q));document.getElementById('opList').innerHTML=arr.map(o=>`<div class="op"><div class="row"><div><h3>${o.title}</h3><small>${o.org}</small></div><span class="chip ${o.type==='Employment'?'gold':'teal'}">${o.type}</span></div><p style="margin-top:8px;font-size:12px">${o.desc}</p><div class="chips">${o.tags.map(t=>`<span class="chip">${t}</span>`).join('')}</div><button class="btn secondary" onclick="alert('Saved to your demo shortlist: ${o.title.replaceAll("'","")}')">Save opportunity</button></div>`).join('')||'<p>No matches. Try another keyword or filter.</p>'}
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById(page).classList.remove('hidden');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===page));document.getElementById('crumb').textContent=({landing:'Home',impact:'Impact',getstarted:'Get started',partnerships:'Partnerships',dashboard:'Demo workspace',opportunities:'Opportunity hub',profile:'My talent profile',readiness:'Readiness centre'})[page]||page;if(page==='opportunities')renderOps();window.scrollTo(0,0)}
+function submitPartner(e){e.preventDefault();const name=document.getElementById('pname').value,org=document.getElementById('porg').value,role=document.getElementById('prole').value,email=document.getElementById('pemail').value,msg=document.getElementById('pmessage').value;const subject=encodeURIComponent('Talent Link partnership enquiry — '+org);const body=encodeURIComponent('Hello Talent Link,\n\nI would like to explore a partnership.\nName: '+name+'\nOrganization: '+org+'\nI represent: '+role+'\nEmail: '+email+'\n\nPartnership idea:\n'+msg+'\n\nSent from the Talent Link prototype.');document.getElementById('partnerStatus').textContent='Your email draft is being opened. Please review and send it from your email application.';window.location.href='mailto:?subject='+subject+'&body='+body;}
+document.querySelectorAll('.nav').forEach(n=>n.addEventListener('click',()=>go(n.dataset.page)));
+document.querySelectorAll('#checks input').forEach(c=>c.addEventListener('change',()=>{let all=[...document.querySelectorAll('#checks input')],n=all.filter(x=>x.checked).length;document.getElementById('checkPct').textContent=n+' of '+all.length;document.getElementById('checkBar').style.width=(n/all.length*100)+'%'}));
+renderOps();
+</script></body></html>
